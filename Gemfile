@@ -75,6 +75,7 @@ group :test do
   gem 'shoulda-matchers'
   gem 'vcr'
   gem 'webmock'
+  gem 'webdrivers'
 end
 
 gem 'devise'
