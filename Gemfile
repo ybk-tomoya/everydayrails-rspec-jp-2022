@@ -69,7 +69,7 @@ end
 
 group :test do
   gem "capybara"
-  gem "selenium-webdriver"
+  gem "selenium-webdriver", '~> 4.15'
 
   gem 'launchy' # add in chapter 6
   gem 'shoulda-matchers'
