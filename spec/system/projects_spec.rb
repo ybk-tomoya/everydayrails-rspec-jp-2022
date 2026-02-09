@@ -23,4 +23,33 @@ RSpec.describe "Projects", type: :system do
       end
     }.to change(user.projects, :count).by(1)
   end
+
+  scenario "user completes a project" do
+    user = FactoryBot.create(:user)
+    project = FactoryBot.create(:project, owner: user)
+    login_as user, scope: :user
+
+    visit project_path(project)
+
+    expect(page).to_not have_content "Completed"
+
+    click_button "Complete"
+
+    # save_and_open_page
+    expect(project.reload.completed?).to be true
+    expect(page).to have_content "Congratulations, this project is complete."
+    expect(page).to have_content "Completed"
+    expect(page).to_not have_button "Complete"
+  end
+
+  scenario "dashboard hides completed projects" do
+    user = FactoryBot.create(:user)
+    visible = FactoryBot.create(:project, name: "Visible Project", owner: user, completed: false)
+    hidden = FactoryBot.create(:project, name: "Hidden Project", owner: user, completed: true)
+    
+    sign_in user
+    visit root_path
+    expect(page).to have_content "Visible Project"
+    expect(page).to_not have_content "Hidden Project"
+  end
 end

@@ -7,6 +7,8 @@ class Project < ApplicationRecord
 
   attribute :due_on, :date, default: -> { Date.current }
 
+  scope :active, -> { where(completed: [nil, false]) }
+
   def late?
     due_on.in_time_zone < Date.current.in_time_zone
   end
