@@ -44,8 +44,8 @@ RSpec.describe "Projects", type: :system do
 
   scenario "dashboard hides completed projects" do
     user = FactoryBot.create(:user)
-    visible = FactoryBot.create(:project, name: "Visible Project", owner: user, completed: false)
-    hidden = FactoryBot.create(:project, name: "Hidden Project", owner: user, completed: true)
+    FactoryBot.create(:project, name: "Visible Project", owner: user, completed: false)
+    FactoryBot.create(:project, name: "Hidden Project", owner: user, completed: true)
     
     sign_in user
     visit root_path
